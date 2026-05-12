@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>合同会社新井コンサルティング | AI導入支援</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --blue-dark: #0a1f5c;
+      --blue-mid: #1a3a8f;
+      --blue-bright: #1e6fff;
+      --blue-light: #4a9fff;
+      --accent: #00c6ff;
+      --white: #ffffff;
+      --gray-light: #f4f7ff;
+      --gray-text: #555;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Hiragino Kaku Gothic ProN', 'メイリオ', sans-serif;
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: rgba(10, 31, 92, 0.95);
+      backdrop-filter: blur(8px);
+      padding: 16px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    }
+
+    .logo {
+      color: white;
+      font-size: 18px;
+      font-weight: bold;
+      letter-spacing: 0.05em;
+    }
+
+    .logo span { color: var(--accent); }
+
+    nav a {
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      margin-left: 28px;
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: var(--accent); }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue-mid) 50%, #0d3b8c 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 100px 20px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: radial-gradient(ellipse at 60% 40%, rgba(0,198,255,0.15) 0%, transparent 60%),
+                  radial-gradient(ellipse at 20% 80%, rgba(30,111,255,0.2) 0%, transparent 50%);
+      animation: pulse 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulse {
+      from { transform: scale(1) rotate(0deg); }
+      to   { transform: scale(1.05) rotate(2deg); }
+    }
+
+    .hero-content { position: relative; z-index: 1; max-width: 800px; }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(0,198,255,0.2);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      padding: 6px 20px;
+      border-radius: 20px;
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      margin-bottom: 28px;
+      animation: fadeInDown 0.8s ease both;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 6vw, 64px);
+      color: white;
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 24px;
+      animation: fadeInDown 0.8s ease 0.2s both;
+    }
+
+    .hero h1 .highlight {
+      background: linear-gradient(90deg, var(--accent), var(--blue-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: clamp(16px, 2vw, 20px);
+      color: rgba(255,255,255,0.8);
+      line-height: 1.8;
+      margin-bottom: 40px;
+      animation: fadeInDown 0.8s ease 0.4s both;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeInDown 0.8s ease 0.6s both;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, var(--accent), var(--blue-bright));
+      color: white;
+      padding: 16px 40px;
+      border-radius: 50px;
+      font-size: 16px;
+      font-weight: bold;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(0,198,255,0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+      letter-spacing: 0.05em;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(0,198,255,0.5);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: white;
+      padding: 16px 40px;
+      border-radius: 50px;
+      font-size: 16px;
+      font-weight: bold;
+      text-decoration: none;
+      border: 2px solid rgba(255,255,255,0.5);
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      background: rgba(0,198,255,0.1);
+    }
+
+    /* ===== SECTIONS ===== */
+    section { padding: 80px 20px; }
+
+    .section-inner { max-width: 1000px; margin: 0 auto; }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 0.2em;
+      color: var(--blue-bright);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 900;
+      color: var(--blue-dark);
+      margin-bottom: 16px;
+      line-height: 1.3;
+    }
+
+    .section-desc {
+      font-size: 16px;
+      color: var(--gray-text);
+      line-height: 1.9;
+      max-width: 680px;
+    }
+
+    /* ===== PROBLEM ===== */
+    .problem { background: var(--gray-light); }
+
+    .problem-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-top: 48px;
+    }
+
+    .problem-card {
+      background: white;
+      border-radius: 16px;
+      padding: 28px;
+      border-left: 4px solid var(--blue-bright);
+      box-shadow: 0 4px 20px rgba(30,111,255,0.08);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .problem-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 32px rgba(30,111,255,0.15);
+    }
+
+    .problem-card .icon { font-size: 28px; margin-bottom: 12px; }
+
+    .problem-card p {
+      font-size: 15px;
+      color: #444;
+      line-height: 1.7;
+      font-weight: 500;
+    }
+
+    /* ===== SERVICE ===== */
+    .service { background: white; }
+
+    .service-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-top: 48px;
+    }
+
+    .service-card {
+      background: linear-gradient(135deg, var(--blue-dark), var(--blue-mid));
+      border-radius: 20px;
+      padding: 36px 28px;
+      color: white;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .service-card::after {
+      content: '';
+      position: absolute;
+      top: -30px; right: -30px;
+      width: 100px; height: 100px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(10,31,92,0.3);
+    }
+
+    .service-card .num {
+      font-size: 40px;
+      font-weight: 900;
+      color: rgba(0,198,255,0.3);
+      margin-bottom: 8px;
+      font-family: 'Arial Black', sans-serif;
+    }
+
+    .service-card h3 {
+      font-size: 20px;
+      margin-bottom: 12px;
+      color: var(--accent);
+    }
+
+    .service-card p { font-size: 14px; line-height: 1.8; color: rgba(255,255,255,0.85); }
+
+    /* ===== REASON ===== */
+    .reason { background: var(--gray-light); }
+
+    .reason-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 48px;
+    }
+
+    .reason-item {
+      background: white;
+      border-radius: 16px;
+      padding: 28px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+      transition: transform 0.2s;
+    }
+
+    .reason-item:hover { transform: translateY(-3px); }
+
+    .reason-icon {
+      width: 48px; height: 48px;
+      background: linear-gradient(135deg, var(--blue-bright), var(--accent));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .reason-item h3 { font-size: 16px; font-weight: bold; color: var(--blue-dark); margin-bottom: 6px; }
+    .reason-item p { font-size: 14px; color: var(--gray-text); line-height: 1.7; }
+
+    /* ===== PROFILE ===== */
+    .profile { background: white; }
+
+    .profile-inner {
+      display: flex;
+      gap: 60px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .profile-photo {
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 8px 32px rgba(30,111,255,0.3);
+    }
+
+    .profile-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .profile-text { flex: 1; min-width: 260px; }
+
+    .profile-text .name {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--blue-dark);
+      margin-bottom: 4px;
+    }
+
+    .profile-text .role {
+      font-size: 14px;
+      color: var(--blue-bright);
+      font-weight: bold;
+      letter-spacing: 0.05em;
+      margin-bottom: 20px;
+    }
+
+    .profile-text p {
+      font-size: 15px;
+      color: var(--gray-text);
+      line-height: 1.9;
+    }
+
+    /* ===== CONTACT ===== */
+    .contact {
+      background: linear-gradient(135deg, var(--blue-dark), var(--blue-mid));
+      text-align: center;
+      color: white;
+    }
+
+    .contact .section-title { color: white; }
+
+    .contact-sub {
+      color: rgba(255,255,255,0.8);
+      font-size: 16px;
+      margin-bottom: 48px;
+      line-height: 1.8;
+    }
+
+    .contact-cards {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+
+    .contact-card {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 16px;
+      padding: 28px 40px;
+      transition: background 0.2s;
+    }
+
+    .contact-card:hover { background: rgba(255,255,255,0.15); }
+
+    .contact-card .c-icon { font-size: 28px; margin-bottom: 8px; }
+    .contact-card .c-label { font-size: 12px; color: var(--accent); letter-spacing: 0.1em; margin-bottom: 6px; }
+    .contact-card .c-value { font-size: 18px; font-weight: bold; }
+
+    .contact-note {
+      font-size: 13px;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 40px;
+    }
+
+    .btn-contact {
+      display: inline-block;
+      background: linear-gradient(90deg, var(--accent), var(--blue-bright));
+      color: white;
+      padding: 18px 56px;
+      border-radius: 50px;
+      font-size: 18px;
+      font-weight: bold;
+      text-decoration: none;
+      box-shadow: 0 6px 24px rgba(0,198,255,0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+      letter-spacing: 0.05em;
+    }
+
+    .btn-contact:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 36px rgba(0,198,255,0.5);
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #060f2e;
+      color: rgba(255,255,255,0.4);
+      text-align: center;
+      padding: 24px;
+      font-size: 13px;
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 600px) {
+      header { padding: 14px 20px; }
+      nav { display: none; }
+      .profile-inner { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">新井<span>コンサルティング</span></div>
+  <nav>
+    <a href="#service">サービス</a>
+    <a href="#reason">選ばれる理由</a>
+    <a href="#profile">代表者</a>
+    <a href="#contact">お問い合わせ</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">AI／IT CONSULTING</div>
+    <h1>AIを、あなたの<br><span class="highlight">武器にする。</span></h1>
+    <p class="hero-sub">
+      「AIって聞くけど、何から始めればいい？」<br>
+      そのモヤモヤ、一緒に解決します。<br>
+      あなたのビジネスに合ったAI活用を、丁寧にサポートします。
+    </p>
+    <div class="hero-buttons">
+      <a href="#contact" class="btn-primary">まずは無料相談する</a>
+      <a href="#service" class="btn-secondary">サービスを見る</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="problem">
+  <div class="section-inner">
+    <div class="fade-in">
+      <p class="section-label">PROBLEM</p>
+      <h2 class="section-title">こんなお悩み、ありませんか？</h2>
+      <p class="section-desc">AI活用に興味はあるけど、一歩踏み出せない方を全力でサポートします。</p>
+    </div>
+    <div class="problem-cards">
+      <div class="problem-card fade-in">
+        <div class="icon">🤔</div>
+        <p>ChatGPTは使ってみたけど、<br>業務にどう活かすかわからない</p>
+      </div>
+      <div class="problem-card fade-in">
+        <div class="icon">😓</div>
+        <p>AIツールが多すぎて、<br>何を選べばいいか迷っている</p>
+      </div>
+      <div class="problem-card fade-in">
+        <div class="icon">💭</div>
+        <p>もっとAIを深く知りたいが、<br>独学では限界を感じている</p>
+      </div>
+      <div class="problem-card fade-in">
+        <div class="icon">🏢</div>
+        <p>社内にAIを導入したいが、<br>どこから手をつければいいかわからない</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE -->
+<section class="service" id="service">
+  <div class="section-inner">
+    <div class="fade-in">
+      <p class="section-label">SERVICE</p>
+      <h2 class="section-title">サービス内容</h2>
+      <p class="section-desc">お客様の状況に合わせて、最適なAI活用の方法をご提案します。</p>
+    </div>
+    <div class="service-cards">
+      <div class="service-card fade-in">
+        <div class="num">01</div>
+        <h3>AI活用相談</h3>
+        <p>現状のお悩みをヒアリングし、あなたのビジネスに最適なAIツール・活用方法を丁寧にご提案します。</p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="num">02</div>
+        <h3>AI導入支援</h3>
+        <p>ツール選定から社内への定着まで、伴走型で一緒に取り組みます。導入後のフォローも万全です。</p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="num">03</div>
+        <h3>AI勉強会・研修</h3>
+        <p>ChatGPT等の基礎から応用まで、わかりやすく実践的にレクチャー。個人から法人まで対応します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REASON -->
+<section class="reason" id="reason">
+  <div class="section-inner">
+    <div class="fade-in">
+      <p class="section-label">WHY CHOOSE US</p>
+      <h2 class="section-title">選ばれる3つの理由</h2>
+    </div>
+    <div class="reason-list">
+      <div class="reason-item fade-in">
+        <div class="reason-icon">💬</div>
+        <div>
+          <h3>わかりやすい言葉で伝える</h3>
+          <p>難しい専門用語を使わず、誰でも理解できる丁寧な説明を心がけています。</p>
+        </div>
+      </div>
+      <div class="reason-item fade-in">
+        <div class="reason-icon">⚡</div>
+        <div>
+          <h3>使えるAIにこだわる</h3>
+          <p>理論だけでなく、実際の業務で使える実践的なサポートを提供します。</p>
+        </div>
+      </div>
+      <div class="reason-item fade-in">
+        <div class="reason-icon">🤝</div>
+        <div>
+          <h3>個人・中小企業も大歓迎</h3>
+          <p>規模を問わず気軽に相談できる環境を整えています。まずはお声がけください。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROFILE -->
+<section class="profile" id="profile">
+  <div class="section-inner">
+    <div class="fade-in">
+      <p class="section-label">PROFILE</p>
+      <h2 class="section-title">代表者紹介</h2>
+    </div>
+    <div class="profile-inner fade-in" style="margin-top: 48px;">
+      <div class="profile-photo"><img src="Image.png" alt="代表 新井孝治"></div>
+      <div class="profile-text">
+        <div class="name">新井 孝治</div>
+        <div class="role">合同会社新井コンサルティング 代表</div>
+        <p>
+          AIコンサルタントとして、個人・企業へのAI導入・活用支援を行っています。<br><br>
+          「AIをもっと身近に、もっと実践的に」をモットーに、<br>
+          難しいと思われがちなAIを誰でも使いこなせるよう、わかりやすく丁寧なサポートを提供しています。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-inner">
+    <div class="fade-in">
+      <p class="section-label" style="color: var(--accent);">CONTACT</p>
+      <h2 class="section-title">まずはお気軽に<br>ご相談ください</h2>
+      <p class="contact-sub">
+        「こんなこと相談していいの？」と思わずにどうぞ。<br>
+        小さな疑問から、具体的な導入のご相談まで、何でもお聞きします。
+      </p>
+    </div>
+    <div class="contact-cards fade-in">
+      <div class="contact-card">
+        <div class="c-icon">📧</div>
+        <div class="c-label">EMAIL</div>
+        <div class="c-value">araikkz1@gmail.com</div>
+      </div>
+      <div class="contact-card">
+        <div class="c-icon">📞</div>
+        <div class="c-label">PHONE</div>
+        <div class="c-value">090-2757-9465</div>
+      </div>
+    </div>
+    <p class="contact-note fade-in">受付時間：平日 9:00 - 18:00</p>
+    <a href="mailto:araikkz1@gmail.com?subject=AI導入についてのご相談" class="btn-contact fade-in">メールで相談する</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>&copy; 2025 合同会社 新井コンサルティング. All rights reserved.</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
